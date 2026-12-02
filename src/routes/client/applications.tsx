@@ -19,6 +19,8 @@ import { ScoreBadge } from "@/components/ApplicantScore";
 import { speedTestDate } from "@/lib/internetSpeed";
 import { clientApplicationIdentityQuery } from "@/lib/identityVerification";
 import { IdVerifiedBadge } from "@/components/IdVerifiedBadge";
+import { WorkStyleSection } from "@/components/WorkStyleSummary";
+import { clientWorkStyleQuery } from "@/lib/workStyle";
 
 export const Route = createFileRoute("/client/applications")({
   head: () => ({ meta: [{ title: "Applications — TalentHub" }, { name: "description", content: "Applications for your TalentHub remote talent marketplace account." }, { property: "og:title", content: "Applications — TalentHub" }, { property: "og:description", content: "Applications for your TalentHub remote talent marketplace account." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -69,6 +71,7 @@ function ClientApplicationsPage() {
   const { data: ownJobs = [] } = useQuery(myJobPosts(user.id));
   const { data } = useSuspenseQuery(incomingApplications);
   const { data: identity } = useQuery(clientApplicationIdentityQuery);
+  const { data: workStyle } = useQuery(clientWorkStyleQuery);
   const { data: internet } = useQuery({
     queryKey: ["incoming-application-internet"],
     queryFn: async () => {
@@ -196,6 +199,7 @@ function ClientApplicationsPage() {
                     </span>
                     <ScoreBadge score={a.score} level={a.level} />
                     {identity?.[a.id] && <IdVerifiedBadge />}
+                    {workStyle?.[a.id] && <span className="w-fit rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">Work style</span>}
                   </button>
                 ))
               )}
@@ -210,6 +214,7 @@ function ClientApplicationsPage() {
                 voice={voices?.[current.id]}
                 internet={internet?.[current.id]}
                 idVerified={identity?.[current.id] === true}
+                workStyleOwner={workStyle?.[current.id]}
                 mobilePreview={mobilePreview}
                 onBack={() => setMobilePreview(false)}
                 onSetStatus={setStatus}
@@ -233,6 +238,7 @@ function Preview({
   voice,
   internet,
   idVerified,
+  workStyleOwner,
   mobilePreview,
   onBack,
   onSetStatus,
@@ -243,6 +249,7 @@ function Preview({
   voice: { voice_path: string | null; voice_link: string | null } | undefined;
   internet: { speed_mbps: number; speed_tested_at: string } | undefined;
   idVerified: boolean;
+  workStyleOwner: string | undefined;
   mobilePreview: boolean;
   onBack: () => void;
   onSetStatus: (id: string, status: string) => void;
@@ -289,6 +296,8 @@ function Preview({
           </SelectContent>
         </Select>
       </div>
+
+      <WorkStyleSection owner={workStyleOwner} />
 
       {a.cover_note && (
         <div className="mt-4">

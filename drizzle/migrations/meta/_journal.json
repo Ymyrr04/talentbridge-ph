@@ -330,6 +330,13 @@
       "when": 1796222631276,
       "tag": "0046_compatibility_completion_score",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1796235905600,
+      "tag": "0047_compatibility_client_summary",
+      "breakpoints": true
     }
   ]
 }

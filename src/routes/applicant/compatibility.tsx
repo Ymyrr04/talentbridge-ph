@@ -3,6 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { compatibilityQuery } from "@/lib/compatibilityQuery";
 import type { FlowProgress } from "@/lib/compatibilityFlow";
 import { CompatibilityFlow } from "@/components/CompatibilityFlow";
+import { CompatibilitySharing } from "@/components/CompatibilitySharing";
 
 export const Route = createFileRoute("/applicant/compatibility")({
   head: () => ({ meta: [
@@ -19,5 +20,8 @@ export const Route = createFileRoute("/applicant/compatibility")({
 function CompatibilityPage() {
   const { user } = Route.useRouteContext();
   const { data } = useSuspenseQuery(compatibilityQuery(user.id));
-  return <CompatibilityFlow key={user.id} owner={user.id} name={data.name} initial={data.progress as unknown as FlowProgress | null} completedAt={data.completedAt} />;
+  return <>
+    <CompatibilityFlow key={user.id} owner={user.id} name={data.name} initial={data.progress as unknown as FlowProgress | null} completedAt={data.completedAt} />
+    {data.completed && <CompatibilitySharing owner={user.id} />}
+  </>;
 }

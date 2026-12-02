@@ -270,6 +270,7 @@ export type Database = {
         Row: {
           answers: NonNullable<Json>
           consent_at: string | null
+          consent_version: string | null
           option_order: NonNullable<Json>
           owner_id: string
           position: number
@@ -281,6 +282,7 @@ export type Database = {
         Insert: {
           answers?: NonNullable<Json>
           consent_at?: string | null
+          consent_version?: string | null
           option_order?: NonNullable<Json>
           owner_id?: string
           position?: number
@@ -291,6 +293,7 @@ export type Database = {
         Update: {
           answers?: NonNullable<Json>
           consent_at?: string | null
+          consent_version?: string | null
           option_order?: NonNullable<Json>
           owner_id?: string
           position?: number
@@ -317,6 +320,8 @@ export type Database = {
           owner_id: string
           recruiter_archetype: string | null
           result: NonNullable<Json>
+          share_prompt_dismissed_at: string | null
+          shared_with_clients_at: string | null
           version: string
         }
         ComputedFields: never
@@ -328,6 +333,8 @@ export type Database = {
           owner_id: string
           recruiter_archetype?: string | null
           result: NonNullable<Json>
+          share_prompt_dismissed_at?: string | null
+          shared_with_clients_at?: string | null
           version: string
         }
         Update: {
@@ -338,6 +345,8 @@ export type Database = {
           owner_id?: string
           recruiter_archetype?: string | null
           result?: NonNullable<Json>
+          share_prompt_dismissed_at?: string | null
+          shared_with_clients_at?: string | null
           version?: string
         }
         Relationships: [
@@ -921,6 +930,7 @@ export type Database = {
         Args: { _profile_id: string }
         Returns: boolean
       }
+      compatibility_summary: { Args: { _owner: string }; Returns: Json }
       complete_compatibility: {
         Args: {
           _minutes: number
@@ -1010,6 +1020,13 @@ export type Database = {
           voice_path: string
         }[]
       }
+      incoming_application_work_style: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          applicant_id: string
+          application_id: string
+        }[]
+      }
       incoming_applications: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -1045,6 +1062,14 @@ export type Database = {
           job_title: string
           role_title: string
           status: string
+        }[]
+      }
+      my_compatibility_sharing: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          completed: boolean
+          prompt_dismissed_at: string
+          shared_at: string
         }[]
       }
       my_conversations: {
@@ -1095,6 +1120,7 @@ export type Database = {
         Args: { _id: string; _status: string }
         Returns: undefined
       }
+      set_compatibility_sharing: { Args: { _share: boolean }; Returns: string }
       start_conversation: {
         Args: { _application_id: string; _body: string }
         Returns: string

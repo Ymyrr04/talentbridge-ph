@@ -46,7 +46,15 @@ export const startCompatibility = createServerFn({ method: "POST" })
       owner_id: context.userId, consent_at: new Date().toISOString(), option_order: createOptionOrder(),
     }, { onConflict: "owner_id", ignoreDuplicates: !existing }).select("*").maybeSingle();
     if (error) throw new Error("Could not start your compatibility profile.");
-    if (data) return data;
+    if (data) {
+      if (!data.consent_version) {
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const { data: versioned, error: versionError } = await supabaseAdmin.from("compatibility_progress").update({ consent_version: "share-v1" }).eq("owner_id", context.userId).select("*").single();
+        if (versionError) throw new Error("Could not start your compatibility profile.");
+        return versioned;
+      }
+      return data;
+    }
     const { data: raced, error: raceError } = await context.supabase.from("compatibility_progress").select("*").eq("owner_id", context.userId).single();
     if (raceError) throw new Error("Could not start your compatibility profile.");
     return raced;

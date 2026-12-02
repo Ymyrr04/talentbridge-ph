@@ -15,6 +15,7 @@ import { recommendJobs } from "@/lib/jobRecommendations";
 import { applicantScoreQuery } from "@/lib/applicantScore";
 import { ScoreRing } from "@/components/ApplicantScore";
 import { compatibilityQuery } from "@/lib/compatibilityQuery";
+import { CompatibilitySharePrompt } from "@/components/CompatibilitySharing";
 
 type Job = {
   id: string;
@@ -147,6 +148,7 @@ function Page() {
         </div>
         <Button asChild variant="outline"><Link to="/applicant/score">Raise your score</Link></Button>
       </div>
+      {compatibility?.completed && <CompatibilitySharePrompt owner={user.id} />}
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-lg border bg-card p-5">
         <p className="font-semibold">Professional Compatibility Profile <span className="text-sm font-normal text-muted-foreground">· about 20 minutes</span></p>
         <Button asChild variant="outline"><Link to="/applicant/compatibility">{compatibility?.completed ? "Completed" : compatibility?.progress?.consent_at ? "Continue" : compatibilityError ? "Try again" : "Start"}</Link></Button>
