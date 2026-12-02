@@ -20,6 +20,7 @@ export type Database = {
           id: string
           owner_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -47,6 +48,7 @@ export type Database = {
           owner_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cv_original_filename?: string | null
           cv_path: string
@@ -101,6 +103,7 @@ export type Database = {
           voice_path: string | null
           years_experience: number | null
         }
+        ComputedFields: never
         Insert: {
           availability?: string | null
           availability_list?: string[] | null
@@ -182,6 +185,7 @@ export type Database = {
           id: string
           last_message_at: string
         }
+        ComputedFields: never
         Insert: {
           applicant_id: string
           application_id: string
@@ -234,6 +238,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           applicant_id: string
           applicant_profile_id: string
@@ -303,6 +308,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -363,6 +369,7 @@ export type Database = {
           job_id: string
           viewer_id: string
         }
+        ComputedFields: never
         Insert: {
           first_viewed_at?: string
           job_id: string
@@ -399,6 +406,7 @@ export type Database = {
           read_at: string | null
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           conversation_id: string
@@ -430,19 +438,20 @@ export type Database = {
           created_at: string
           cv_path: string
           owner_id: string
-          payload: Json
+          payload: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           cv_path: string
           owner_id: string
-          payload: Json
+          payload: NonNullable<Json>
         }
         Update: {
           created_at?: string
           cv_path?: string
           owner_id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -463,6 +472,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -488,6 +498,7 @@ export type Database = {
           is_seeded: boolean
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -507,6 +518,7 @@ export type Database = {
           client_id: string
           tool_id: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           tool_id: string
@@ -539,6 +551,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -560,7 +573,7 @@ export type Database = {
     Functions: {
       admin_delete_job: { Args: { _id: string }; Returns: undefined }
       admin_list_users: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           email: string
@@ -584,7 +597,7 @@ export type Database = {
         Returns: string
       }
       browse_jobs: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           description: string
@@ -599,7 +612,7 @@ export type Database = {
         }[]
       }
       browse_talent: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           hourly_rate: number
           id: string
@@ -608,7 +621,10 @@ export type Database = {
           updated_at: string
         }[]
       }
-      claim_suggestion_run: { Args: never; Returns: boolean }
+      claim_suggestion_run: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       client_can_view_cv: { Args: { _path: string }; Returns: boolean }
       client_can_view_profile_media: {
         Args: { _profile_id: string }
@@ -641,7 +657,7 @@ export type Database = {
         Returns: boolean
       }
       incoming_application_profiles: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           application_id: string
           availability_list: string[]
@@ -658,14 +674,14 @@ export type Database = {
         }[]
       }
       incoming_application_videos: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           application_id: string
           video_path: string
         }[]
       }
       incoming_application_voices: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           application_id: string
           voice_link: string
@@ -673,7 +689,7 @@ export type Database = {
         }[]
       }
       incoming_applications: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           applicant_name: string
           cover_note: string
@@ -695,7 +711,7 @@ export type Database = {
       }
       mark_read: { Args: { _conversation_id: string }; Returns: undefined }
       my_applications: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           cover_note: string
           created_at: string
@@ -708,7 +724,7 @@ export type Database = {
         }[]
       }
       my_conversations: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           application_id: string
           id: string
@@ -722,7 +738,7 @@ export type Database = {
         }[]
       }
       my_job_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           applicants: number
           contacted: number
@@ -757,7 +773,10 @@ export type Database = {
           name: string
         }[]
       }
-      unread_message_count: { Args: never; Returns: number }
+      unread_message_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       valid_highlights: { Args: { _h: string[] }; Returns: boolean }
       valid_text_list: {
         Args: { _max_items: number; _max_len: number; _t: string[] }
