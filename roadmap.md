@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Add optional applicant score, owner-only checklist settings, and applicant/client score displays; verified saved points, restricted verification writes, client badges and mobile preview.
 - [x] System audit: 44 tests pass; applicant/client page and mobile application flows checked; dependency vulnerabilities and unnecessary anonymous function access fixed.
 - [x] Open Jobs uses a selectable list with job details on the right and a mobile back button.
 - [x] Applicant dashboard search runs only on the Search button or Enter, not per keystroke.

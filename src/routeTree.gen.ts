@@ -20,6 +20,7 @@ import { Route as AdminDashboardRouteImport } from './routes/admin/dashboard'
 import { Route as ApplicantApplicationsRouteImport } from './routes/applicant/applications'
 import { Route as ApplicantDashboardRouteImport } from './routes/applicant/dashboard'
 import { Route as ApplicantMessagesRouteImport } from './routes/applicant/messages'
+import { Route as ApplicantScoreRouteImport } from './routes/applicant/score'
 import { Route as ApplicantSettingsRouteImport } from './routes/applicant/settings'
 import { Route as ClientApplicationsRouteImport } from './routes/client/applications'
 import { Route as ClientBrowseRouteImport } from './routes/client/browse'
@@ -92,6 +93,11 @@ const ApplicantDashboardRoute = ApplicantDashboardRouteImport.update({
 const ApplicantMessagesRoute = ApplicantMessagesRouteImport.update({
   id: '/messages',
   path: '/messages',
+  getParentRoute: () => ApplicantRouteRoute,
+} as any)
+const ApplicantScoreRoute = ApplicantScoreRouteImport.update({
+  id: '/score',
+  path: '/score',
   getParentRoute: () => ApplicantRouteRoute,
 } as any)
 const ApplicantSettingsRoute = ApplicantSettingsRouteImport.update({
@@ -197,6 +203,7 @@ export interface FileRoutesByFullPath {
   '/applicant/applications': typeof ApplicantApplicationsRoute
   '/applicant/dashboard': typeof ApplicantDashboardRoute
   '/applicant/messages': typeof ApplicantMessagesRoute
+  '/applicant/score': typeof ApplicantScoreRoute
   '/applicant/settings': typeof ApplicantSettingsRoute
   '/client/applications': typeof ClientApplicationsRoute
   '/client/browse': typeof ClientBrowseRoute
@@ -228,6 +235,7 @@ export interface FileRoutesByTo {
   '/applicant/applications': typeof ApplicantApplicationsRoute
   '/applicant/dashboard': typeof ApplicantDashboardRoute
   '/applicant/messages': typeof ApplicantMessagesRoute
+  '/applicant/score': typeof ApplicantScoreRoute
   '/applicant/settings': typeof ApplicantSettingsRoute
   '/client/applications': typeof ClientApplicationsRoute
   '/client/browse': typeof ClientBrowseRoute
@@ -260,6 +268,7 @@ export interface FileRoutesById {
   '/applicant/applications': typeof ApplicantApplicationsRoute
   '/applicant/dashboard': typeof ApplicantDashboardRoute
   '/applicant/messages': typeof ApplicantMessagesRoute
+  '/applicant/score': typeof ApplicantScoreRoute
   '/applicant/settings': typeof ApplicantSettingsRoute
   '/client/applications': typeof ClientApplicationsRoute
   '/client/browse': typeof ClientBrowseRoute
@@ -293,6 +302,7 @@ export interface FileRouteTypes {
     | '/applicant/applications'
     | '/applicant/dashboard'
     | '/applicant/messages'
+    | '/applicant/score'
     | '/applicant/settings'
     | '/client/applications'
     | '/client/browse'
@@ -324,6 +334,7 @@ export interface FileRouteTypes {
     | '/applicant/applications'
     | '/applicant/dashboard'
     | '/applicant/messages'
+    | '/applicant/score'
     | '/applicant/settings'
     | '/client/applications'
     | '/client/browse'
@@ -355,6 +366,7 @@ export interface FileRouteTypes {
     | '/applicant/applications'
     | '/applicant/dashboard'
     | '/applicant/messages'
+    | '/applicant/score'
     | '/applicant/settings'
     | '/client/applications'
     | '/client/browse'
@@ -464,6 +476,13 @@ declare module '@tanstack/react-router' {
       path: '/messages'
       fullPath: '/applicant/messages'
       preLoaderRoute: typeof ApplicantMessagesRouteImport
+      parentRoute: typeof ApplicantRouteRoute
+    }
+    '/applicant/score': {
+      id: '/applicant/score'
+      path: '/score'
+      fullPath: '/applicant/score'
+      preLoaderRoute: typeof ApplicantScoreRouteImport
       parentRoute: typeof ApplicantRouteRoute
     }
     '/applicant/settings': {
@@ -611,6 +630,7 @@ interface ApplicantRouteRouteChildren {
   ApplicantApplicationsRoute: typeof ApplicantApplicationsRoute
   ApplicantDashboardRoute: typeof ApplicantDashboardRoute
   ApplicantMessagesRoute: typeof ApplicantMessagesRoute
+  ApplicantScoreRoute: typeof ApplicantScoreRoute
   ApplicantSettingsRoute: typeof ApplicantSettingsRoute
   ApplicantJobsIdRoute: typeof ApplicantJobsIdRoute
   ApplicantProfilesNewRoute: typeof ApplicantProfilesNewRoute
@@ -623,6 +643,7 @@ const ApplicantRouteRouteChildren: ApplicantRouteRouteChildren = {
   ApplicantApplicationsRoute: ApplicantApplicationsRoute,
   ApplicantDashboardRoute: ApplicantDashboardRoute,
   ApplicantMessagesRoute: ApplicantMessagesRoute,
+  ApplicantScoreRoute: ApplicantScoreRoute,
   ApplicantSettingsRoute: ApplicantSettingsRoute,
   ApplicantJobsIdRoute: ApplicantJobsIdRoute,
   ApplicantProfilesNewRoute: ApplicantProfilesNewRoute,

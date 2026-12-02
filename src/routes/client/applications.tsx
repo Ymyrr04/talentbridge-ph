@@ -15,6 +15,7 @@ import { MessageApplicantButton } from "@/components/MessageApplicantButton";
 import { IntroVideoButton } from "@/components/IntroVideoButton";
 import { VoiceIntroButton } from "@/components/VoiceIntroButton";
 import { myJobPosts } from "@/lib/client";
+import { ScoreBadge } from "@/components/ApplicantScore";
 
 export const Route = createFileRoute("/client/applications")({
   head: () => ({ meta: [{ title: "Applications — TalentHub" }, { name: "description", content: "Applications for your TalentHub remote talent marketplace account." }, { property: "og:title", content: "Applications — TalentHub" }, { property: "og:description", content: "Applications for your TalentHub remote talent marketplace account." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -38,6 +39,8 @@ type Application = {
   cv_path: string | null;
   cv_original_filename: string | null;
   portfolio_url: string | null;
+  score: number;
+  level: string;
 };
 
 type ProfileFormat = {
@@ -179,6 +182,7 @@ function ClientApplicationsPage() {
                     <span className="truncate text-xs text-muted-foreground">
                       {a.hourly_rate != null ? `Bid $${Number(a.hourly_rate).toFixed(2)}/hr · ` : ""}{appliedDate(a.created_at)}
                     </span>
+                    <ScoreBadge score={a.score} level={a.level} />
                   </button>
                 ))
               )}
@@ -236,6 +240,8 @@ function Preview({
       </div>
 
       <div className="flex flex-col items-start justify-between gap-3 sm:flex-row">
+        <div className="min-w-0 space-y-2">
+        <ScoreBadge score={a.score} level={a.level} />
         <StandardProfile
           className="min-w-0"
           data={{
@@ -254,6 +260,7 @@ function Preview({
             timeZones: format?.time_zones,
           }}
         />
+        </div>
         <Select value={a.status} onValueChange={(v) => onSetStatus(a.id, v)}>
           <SelectTrigger className="w-36 shrink-0" aria-label="Change status"><SelectValue /></SelectTrigger>
           <SelectContent>

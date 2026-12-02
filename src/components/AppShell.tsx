@@ -14,6 +14,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { unreadCount, useMessagesRealtime } from "@/lib/messages";
 import { Brand } from "./Brand";
+import { ScoreRing } from "@/components/ApplicantScore";
+import { applicantScoreQuery } from "@/lib/applicantScore";
 
 export type NavItem = { to: string; label: string; exact?: boolean; unreadBadge?: boolean };
 
@@ -34,9 +36,10 @@ export function AppShell({ roleLabel, nav, children }: { roleLabel: string; nav:
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return null;
       const { data } = await supabase.from("profiles").select("name, email").eq("id", user.id).maybeSingle();
-      return { name: data?.name ?? "", email: data?.email ?? user.email ?? "" };
+      return { id: user.id, name: data?.name ?? "", email: data?.email ?? user.email ?? "" };
     },
   });
+  const { data: profileScore } = useQuery({ ...applicantScoreQuery(me?.id ?? ""), enabled: roleLabel === "Applicant" && Boolean(me?.id) });
   const initials = (me?.name || me?.email || "?")
     .split(/\s+/)
     .filter(Boolean)
@@ -99,6 +102,8 @@ export function AppShell({ roleLabel, nav, children }: { roleLabel: string; nav:
             </Button>
           )}
           <DropdownMenu>
+            <span className="relative inline-flex items-center justify-center">
+            {profileScore && <span className="pointer-events-none absolute"><ScoreRing score={profileScore.total} compact><span /></ScoreRing></span>}
             <DropdownMenuTrigger asChild>
               <Button
                 size="icon"
@@ -108,6 +113,7 @@ export function AppShell({ roleLabel, nav, children }: { roleLabel: string; nav:
                 {initials || <UserRound className="h-4 w-4" />}
               </Button>
             </DropdownMenuTrigger>
+            </span>
             <DropdownMenuContent align="end" className="w-56">
               <DropdownMenuLabel className="font-normal">
                 <p className="truncate text-sm font-semibold">{me?.name || roleLabel}</p>

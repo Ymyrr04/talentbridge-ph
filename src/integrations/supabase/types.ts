@@ -176,6 +176,66 @@ export type Database = {
           },
         ]
       }
+      applicant_trust: {
+        Row: {
+          assessment_passed_at: string | null
+          backup_internet: boolean
+          backup_internet_note: string | null
+          backup_power: boolean
+          backup_power_note: string | null
+          id_verified_at: string | null
+          linkedin_url: string | null
+          owner_id: string
+          phone_verified_at: string | null
+          portfolio_url: string | null
+          selfie_verified_at: string | null
+          speed_mbps: number | null
+          speed_tested_at: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          assessment_passed_at?: string | null
+          backup_internet?: boolean
+          backup_internet_note?: string | null
+          backup_power?: boolean
+          backup_power_note?: string | null
+          id_verified_at?: string | null
+          linkedin_url?: string | null
+          owner_id?: string
+          phone_verified_at?: string | null
+          portfolio_url?: string | null
+          selfie_verified_at?: string | null
+          speed_mbps?: number | null
+          speed_tested_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          assessment_passed_at?: string | null
+          backup_internet?: boolean
+          backup_internet_note?: string | null
+          backup_power?: boolean
+          backup_power_note?: string | null
+          id_verified_at?: string | null
+          linkedin_url?: string | null
+          owner_id?: string
+          phone_verified_at?: string | null
+          portfolio_url?: string | null
+          selfie_verified_at?: string | null
+          speed_mbps?: number | null
+          speed_tested_at?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "applicant_trust_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       conversations: {
         Row: {
           applicant_id: string
@@ -587,6 +647,30 @@ export type Database = {
         Args: { _id: string; _status: string }
         Returns: undefined
       }
+      applicant_score: {
+        Args: { _owner: string }
+        Returns: {
+          breakdown: Json
+          level: string
+          total: number
+        }[]
+      }
+      applicant_score_items: {
+        Args: { _owner: string }
+        Returns: {
+          done: boolean
+          item: string
+          points: number
+        }[]
+      }
+      applicant_score_level: { Args: { _score: number }; Returns: string }
+      applicant_score_summary: {
+        Args: { _owner: string }
+        Returns: {
+          level: string
+          score: number
+        }[]
+      }
       apply_to_job: {
         Args: {
           _job_id: string
@@ -617,7 +701,9 @@ export type Database = {
           hourly_rate: number
           id: string
           initials: string
+          level: string
           role_title: string
+          score: number
           updated_at: string
         }[]
       }
@@ -700,8 +786,10 @@ export type Database = {
           id: string
           job_id: string
           job_title: string
+          level: string
           portfolio_url: string
           role_title: string
+          score: number
           status: string
         }[]
       }

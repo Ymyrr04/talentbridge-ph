@@ -5,6 +5,7 @@ import { Search, Users } from "lucide-react";
 import { EmptyState, PageHeader } from "@/components/AppShell";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
+import { ScoreBadge } from "@/components/ApplicantScore";
 
 const talentQuery = queryOptions({
   queryKey: ["browse-talent"],
@@ -55,6 +56,7 @@ function BrowsePage() {
                   <p className="mt-4 text-lg font-semibold">
                     ${Number(t.hourly_rate).toLocaleString()}<span className="text-sm font-normal text-muted-foreground">/hr</span>
                   </p>
+                  <div className="mt-3"><ScoreBadge score={t.score} level={t.level} showScore={false} /></div>
                 </div>
               ))}
             </div>

@@ -253,6 +253,20 @@
       "when": 1792522184904,
       "tag": "0035_admin_job_moderation",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796218160645,
+      "tag": "0036_optional_applicant_score",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1796218394065,
+      "tag": "0037_restrict_applicant_trust_column_grants",
+      "breakpoints": true
     }
   ]
 }

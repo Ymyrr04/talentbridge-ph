@@ -12,6 +12,8 @@ import { jobsQuery } from "@/routes/applicant/jobs";
 import { EMPLOYMENT_LABEL, formatHours, formatRate, postedAgo } from "@/lib/jobFormat";
 import { myApplicantProfiles } from "@/lib/applicant";
 import { recommendJobs } from "@/lib/jobRecommendations";
+import { applicantScoreQuery } from "@/lib/applicantScore";
+import { ScoreRing } from "@/components/ApplicantScore";
 
 type Job = {
   id: string;
@@ -84,6 +86,7 @@ function Page() {
     queryFn: async () => (await supabase.from("profiles").select("name").eq("id", user.id).maybeSingle()).data,
   });
   const { data: jobs = [] } = useQuery(jobsQuery);
+  const { data: score, isError: scoreError } = useQuery(applicantScoreQuery(user.id));
   const searching = Boolean(submitted);
   const results = searching ? rankJobs(jobs, submitted) : [];
   const shown = searching
@@ -135,6 +138,13 @@ function Page() {
           </Button>
         </div>
       </form>
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-lg border bg-card p-5">
+        <div className="flex items-center gap-3">
+          {score && <ScoreRing score={score.total} compact><span className="text-xs font-semibold">{score.total}</span></ScoreRing>}
+          <p className="font-semibold">{score ? `Your score: ${score.total} · ${score.level}` : scoreError ? "Could not load your score" : "Loading your score…"}</p>
+        </div>
+        <Button asChild variant="outline"><Link to="/applicant/score">Raise your score</Link></Button>
+      </div>
       {!searching && (
         <section className="mb-10" aria-labelledby="recommended-jobs-heading">
           <h2 id="recommended-jobs-heading" className="mb-4 flex items-center gap-2 font-display text-lg font-semibold">

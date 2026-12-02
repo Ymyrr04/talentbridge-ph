@@ -31,3 +31,4 @@
 - Privileged public-schema functions deny anonymous execution; trigger-only functions also deny authenticated execution, reducing unnecessary callable endpoints.
 - Transitive security patches use package overrides, keeping fixes in every dependency path rather than adding unused direct packages.
 - Job moderation (pending/approved/flagged) is changed only via admin RPCs; a trigger stops clients editing it, and flagged jobs are excluded inside the applicant job RPCs so hiding can't be bypassed.
+- Applicant scores are computed on demand in restricted database helpers; only safe trust fields are writable by applicants, and browsing exposes totals/levels rather than verification details.
