@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Add optional speed test with progress, protected saving, 3-tests-per-day limit, retest reminder and client preview; verified real download/upload, saved points, cancellation, limit/validation, privacy, mobile and test-data cleanup.
 - [x] Replace verified-phone scoring with optional number entry; verified 5-point phone/20-point ID weights, digit/length toasts, save/remove, mobile layout, and client privacy.
 - [x] Add optional applicant score, owner-only checklist settings, and applicant/client score displays; verified saved points, restricted verification writes, client badges and mobile preview.
 - [x] System audit: 44 tests pass; applicant/client page and mobile application flows checked; dependency vulnerabilities and unnecessary anonymous function access fixed.

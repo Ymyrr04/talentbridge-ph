@@ -176,6 +176,33 @@ export type Database = {
           },
         ]
       }
+      applicant_speed_test_runs: {
+        Row: {
+          id: string
+          owner_id: string
+          tested_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          owner_id: string
+          tested_at?: string
+        }
+        Update: {
+          id?: string
+          owner_id?: string
+          tested_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "applicant_speed_test_runs_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       applicant_trust: {
         Row: {
           assessment_passed_at: string | null
@@ -191,6 +218,7 @@ export type Database = {
           selfie_verified_at: string | null
           speed_mbps: number | null
           speed_tested_at: string | null
+          speed_upload_mbps: number | null
           updated_at: string
         }
         ComputedFields: never
@@ -208,6 +236,7 @@ export type Database = {
           selfie_verified_at?: string | null
           speed_mbps?: number | null
           speed_tested_at?: string | null
+          speed_upload_mbps?: number | null
           updated_at?: string
         }
         Update: {
@@ -224,6 +253,7 @@ export type Database = {
           selfie_verified_at?: string | null
           speed_mbps?: number | null
           speed_tested_at?: string | null
+          speed_upload_mbps?: number | null
           updated_at?: string
         }
         Relationships: [
@@ -742,6 +772,14 @@ export type Database = {
         }
         Returns: boolean
       }
+      incoming_application_internet: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          application_id: string
+          speed_mbps: number
+          speed_tested_at: string
+        }[]
+      }
       incoming_application_profiles: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -843,6 +881,14 @@ export type Database = {
         }[]
       }
       record_job_view: { Args: { _job_id: string }; Returns: undefined }
+      save_applicant_speed_test: {
+        Args: { _download: number; _owner: string; _upload: number }
+        Returns: {
+          speed_mbps: number
+          speed_tested_at: string
+          speed_upload_mbps: number
+        }[]
+      }
       save_profile_suggestions: {
         Args: { _cv_path: string; _payload: Json }
         Returns: undefined

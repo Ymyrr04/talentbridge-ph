@@ -33,3 +33,4 @@
 - Job moderation (pending/approved/flagged) is changed only via admin RPCs; a trigger stops clients editing it, and flagged jobs are excluded inside the applicant job RPCs so hiding can't be bypassed.
 - Applicant scores are computed on demand in restricted database helpers; only safe trust fields are writable by applicants, and browsing exposes totals/levels rather than verification details.
 - Optional score phone entry uses libphonenumber-js calling-code metadata and stores a single international number in the existing profile column, keeping Settings compatible.
+- Speed measurements load Cloudflare's engine only on user action; authenticated server functions save through a service-only atomic database function so protected fields and the daily test cap cannot be bypassed.

@@ -16,6 +16,7 @@ import { IntroVideoButton } from "@/components/IntroVideoButton";
 import { VoiceIntroButton } from "@/components/VoiceIntroButton";
 import { myJobPosts } from "@/lib/client";
 import { ScoreBadge } from "@/components/ApplicantScore";
+import { speedTestDate } from "@/lib/internetSpeed";
 
 export const Route = createFileRoute("/client/applications")({
   head: () => ({ meta: [{ title: "Applications — TalentHub" }, { name: "description", content: "Applications for your TalentHub remote talent marketplace account." }, { property: "og:title", content: "Applications — TalentHub" }, { property: "og:description", content: "Applications for your TalentHub remote talent marketplace account." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -65,6 +66,14 @@ function ClientApplicationsPage() {
   const { user } = Route.useRouteContext();
   const { data: ownJobs = [] } = useQuery(myJobPosts(user.id));
   const { data } = useSuspenseQuery(incomingApplications);
+  const { data: internet } = useQuery({
+    queryKey: ["incoming-application-internet"],
+    queryFn: async () => {
+      const { data: speeds, error } = await supabase.rpc("incoming_application_internet");
+      if (error) throw error;
+      return Object.fromEntries((speeds ?? []).map((r) => [r.application_id, r]));
+    },
+  });
   const { data: formats } = useQuery({
     queryKey: ["incoming-application-profiles"],
     queryFn: async () => {
@@ -195,6 +204,7 @@ function ClientApplicationsPage() {
                 format={formats?.[current.id]}
                 videoPath={videos?.[current.id]}
                 voice={voices?.[current.id]}
+                internet={internet?.[current.id]}
                 mobilePreview={mobilePreview}
                 onBack={() => setMobilePreview(false)}
                 onSetStatus={setStatus}
@@ -216,6 +226,7 @@ function Preview({
   format,
   videoPath,
   voice,
+  internet,
   mobilePreview,
   onBack,
   onSetStatus,
@@ -224,6 +235,7 @@ function Preview({
   format: ProfileFormat | undefined;
   videoPath: string | undefined;
   voice: { voice_path: string | null; voice_link: string | null } | undefined;
+  internet: { speed_mbps: number; speed_tested_at: string } | undefined;
   mobilePreview: boolean;
   onBack: () => void;
   onSetStatus: (id: string, status: string) => void;
@@ -242,6 +254,7 @@ function Preview({
       <div className="flex flex-col items-start justify-between gap-3 sm:flex-row">
         <div className="min-w-0 space-y-2">
         <ScoreBadge score={a.score} level={a.level} />
+        {internet && <p className="text-sm text-muted-foreground">Internet: {Math.round(internet.speed_mbps)} Mbps (tested {speedTestDate(internet.speed_tested_at)})</p>}
         <StandardProfile
           className="min-w-0"
           data={{

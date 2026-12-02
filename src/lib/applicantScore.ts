@@ -12,7 +12,7 @@ export const SCORE_ITEMS = [
   { item: "voice", label: "Voice intro", points: 4, group: "Profile", to: "/applicant/profiles" },
   { item: "portfolio", label: "Portfolio link", points: 4, group: "Profile" },
   { item: "linkedin", label: "LinkedIn link", points: 4, group: "Profile" },
-  { item: "speed", label: "Internet speed ≥ 25 Mbps", points: 5, group: "Work setup", soon: true },
+  { item: "speed", label: "Internet speed ≥ 25 Mbps", points: 5, group: "Work setup" },
   { item: "backup_internet", label: "Backup internet", points: 5, group: "Work setup" },
   { item: "backup_power", label: "Backup power", points: 5, group: "Work setup" },
   { item: "assessment", label: "Assessment passed", points: 10, group: "Skills", soon: true },
