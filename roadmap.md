@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Replace planned Stripe identity verification with TalentHub-managed verification — waiting for confirmation whether private ID/selfie photos may be stored for admin review or only verification status.
 - [x] Add optional speed test with progress, protected saving, 3-tests-per-day limit, retest reminder and client preview; verified real download/upload, saved points, cancellation, limit/validation, privacy, mobile and test-data cleanup.
 - [x] Replace verified-phone scoring with optional number entry; verified 5-point phone/20-point ID weights, digit/length toasts, save/remove, mobile layout, and client privacy.
 - [x] Add optional applicant score, owner-only checklist settings, and applicant/client score displays; verified saved points, restricted verification writes, client badges and mobile preview.
