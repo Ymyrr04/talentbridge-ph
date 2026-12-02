@@ -18,6 +18,14 @@ describe("private manual identity verification", () => {
     expect(startIdentityInput.safeParse({ consent: false }).success).toBe(false);
     expect(startIdentityInput.safeParse({ consent: true }).success).toBe(true);
   });
+  it("requires the applicant role for starting and submitting requests", () => {
+    const functions = readFileSync("src/lib/identityVerification.functions.ts", "utf8");
+    expect(functions.match(/_role: "applicant"/g)).toHaveLength(2);
+    expect(functions.match(/middleware\(\[requireSupabaseAuth\]\)/g)).toHaveLength(2);
+    expect(sql.match(/IF NOT public.has_role\(_owner,'applicant'\)/g)).toHaveLength(2);
+    expect(sql).toContain("REVOKE ALL ON FUNCTION public.begin_id_verification(uuid) FROM PUBLIC,anon,authenticated;");
+    expect(sql).toContain("REVOKE ALL ON FUNCTION public.submit_id_verification(uuid,uuid) FROM PUBLIC,anon,authenticated;");
+  });
   it("does not accept caller-selected owners or identity details", () => {
     expect(startIdentityInput.safeParse({ consent: true, owner: "someone else" }).success).toBe(false);
     expect(reviewIdentityInput.safeParse({ id: "ca14c3ac-1939-4165-b182-d3d9f498cb09", decision: "verified", birthdate: "1990-01-01" }).success).toBe(false);

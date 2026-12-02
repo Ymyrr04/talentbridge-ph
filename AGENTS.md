@@ -34,4 +34,4 @@
 - Applicant scores are computed on demand in restricted database helpers; only safe trust fields are writable by applicants, and browsing exposes totals/levels rather than verification details.
 - Optional score phone entry uses libphonenumber-js calling-code metadata and stores a single international number in the existing profile column, keeping Settings compatible.
 - Speed measurements load Cloudflare's engine only on user action; authenticated server functions save through a service-only atomic database function so protected fields and the daily test cap cannot be bypassed.
-- Manual identity review uses private per-attempt storage paths, service-only atomic applicant submission functions and an admin-authorized transactional review RPC; submitted photos are immutable and client reads expose only badge booleans.
+- Manual identity review uses private per-attempt paths, service-only atomic submissions and an admin-authorized transactional review RPC; submitted photos are immutable, client reads expose only badge booleans, and pure validation schemas stay separate from browser queries to keep server imports safe.
