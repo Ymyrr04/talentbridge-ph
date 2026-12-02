@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowUpRight, Check, Circle, Save } from "lucide-react";
 import { toast } from "sonner";
 import { applicantScoreQuery, applicantTrustQuery, SCORE_ITEMS, trustPayload, type TrustInputs, type TrustRecord } from "@/lib/applicantScore";
@@ -16,6 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { PHONE_COUNTRIES, scorePhoneValue, splitScorePhone } from "@/lib/scorePhone";
 import { InternetSpeedTest } from "@/components/InternetSpeedTest";
 import { IdentityVerification } from "@/components/IdentityVerification";
+import { compatibilityQuery } from "@/lib/compatibilityQuery";
 
 const scorePhoneQuery = (owner: string) => queryOptions({
   queryKey: ["score-phone", owner],
@@ -51,6 +52,8 @@ function ScorePage() {
 
 function ScoreForm({ owner, score, initial, initialPhone }: { owner: string; score: { total: number; level: string; breakdown: { item: string; done: boolean }[] }; initial: TrustRecord | null; initialPhone: string | null }) {
   const qc = useQueryClient();
+  const { data: compatibility } = useQuery(compatibilityQuery(owner));
+  const compatibilityStarted = Boolean(compatibility?.progress?.consent_at);
   const [phone, setPhone] = useState(() => splitScorePhone(initialPhone));
   const [phoneDirty, setPhoneDirty] = useState(false);
   const [values, setValues] = useState<TrustInputs>({
@@ -95,7 +98,7 @@ function ScoreForm({ owner, score, initial, initialPhone }: { owner: string; sco
     </div>
     <form onSubmit={(e) => { e.preventDefault(); void save(); }}>
       <fieldset disabled={busy} className="grid min-w-0 gap-x-10 gap-y-8 lg:grid-cols-2">
-        {["Identity", "Profile", "Work setup", "Skills"].map((group) => <section key={group} className="min-w-0" aria-label={group}>
+        {["Identity", "Profile", "Work setup", "Work style"].map((group) => <section key={group} className="min-w-0" aria-label={group}>
           <h2 className="mb-3 font-display text-lg font-semibold">{group}</h2>
           <div className="divide-y border-y">
             {SCORE_ITEMS.filter((i) => i.group === group).map((item) => {
@@ -107,9 +110,9 @@ function ScoreForm({ owner, score, initial, initialPhone }: { owner: string; sco
               return <div key={item.item} className="py-4">
                 <div className={`flex items-center gap-3 ${soon ? "text-muted-foreground" : ""}`}>
                   {done ? <Check className="h-4 w-4 shrink-0 text-primary" aria-label="Complete" /> : <Circle className="h-4 w-4 shrink-0 text-muted-foreground" aria-label="Not complete" />}
-                  <span className="min-w-0 flex-1 text-sm font-medium">{item.label}</span>
-                  <span className="shrink-0 text-xs text-muted-foreground">{item.points} pts</span>
-                  {soon ? <span className="shrink-0 text-xs text-muted-foreground">Coming soon</span> : "to" in item && <Button variant="ghost" size="sm" asChild><Link to={item.to}>{item.item === "assessment" ? done ? "View" : "Start" : done ? "Manage" : "Complete"}<ArrowUpRight className="h-3 w-3" /></Link></Button>}
+                  <span className="min-w-0 flex-1 text-sm font-medium">{item.label}{"detail" in item && <span className="font-normal text-muted-foreground"> · {item.detail} · {item.points} points</span>}</span>
+                  {!("detail" in item) && <span className="shrink-0 text-xs text-muted-foreground">{item.points} pts</span>}
+                  {soon ? <span className="shrink-0 text-xs text-muted-foreground">Coming soon</span> : item.item === "assessment" && done ? null : "to" in item && <Button variant="ghost" size="sm" asChild><Link to={item.to}>{item.item === "assessment" ? compatibilityStarted ? "Continue" : "Start" : done ? "Manage" : "Complete"}<ArrowUpRight className="h-3 w-3" /></Link></Button>}
                 </div>
                 {item.item === "speed" && <InternetSpeedTest owner={owner} />}
                 {item.item === "id" && <IdentityVerification owner={owner} />}

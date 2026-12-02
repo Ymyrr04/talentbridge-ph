@@ -4,18 +4,18 @@ import { supabase } from "@/integrations/supabase/client";
 export const SCORE_ITEMS = [
   { item: "email", label: "Email confirmed", points: 5, group: "Identity", to: "/applicant/settings" },
   { item: "phone", label: "Phone number added", points: 5, group: "Identity" },
-  { item: "id", label: "ID verified", points: 20, group: "Identity" },
+  { item: "id", label: "ID verified", points: 15, group: "Identity" },
   { item: "selfie", label: "Selfie verified", points: 10, group: "Identity" },
   { item: "cv", label: "CV uploaded", points: 5, group: "Profile", to: "/applicant/settings" },
-  { item: "profile", label: "Complete published profile", points: 10, group: "Profile", to: "/applicant/profiles" },
-  { item: "video", label: "Intro video", points: 8, group: "Profile", to: "/applicant/profiles" },
-  { item: "voice", label: "Voice intro", points: 4, group: "Profile", to: "/applicant/profiles" },
+  { item: "profile", label: "At least 1 published profile with all fields", points: 10, group: "Profile", to: "/applicant/profiles" },
+  { item: "video", label: "Any profile with intro video", points: 8, group: "Profile", to: "/applicant/profiles" },
+  { item: "voice", label: "Any profile with voice intro", points: 4, group: "Profile", to: "/applicant/profiles" },
   { item: "portfolio", label: "Portfolio link", points: 4, group: "Profile" },
   { item: "linkedin", label: "LinkedIn link", points: 4, group: "Profile" },
   { item: "speed", label: "Internet speed ≥ 25 Mbps", points: 5, group: "Work setup" },
   { item: "backup_internet", label: "Backup internet", points: 5, group: "Work setup" },
   { item: "backup_power", label: "Backup power", points: 5, group: "Work setup" },
-  { item: "assessment", label: "Professional Compatibility Profile completed", points: 10, group: "Skills", to: "/applicant/compatibility" },
+  { item: "assessment", label: "Professional Compatibility Profile", detail: "about 20 minutes", points: 15, group: "Work style", to: "/applicant/compatibility" },
 ] as const;
 
 export type ScoreItem = { item: string; points: number; done: boolean };

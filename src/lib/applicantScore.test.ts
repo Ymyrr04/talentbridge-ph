@@ -3,11 +3,11 @@ import { readFileSync } from "node:fs";
 import { SCORE_ITEMS, scoreLevel, trustPayload, type TrustInputs } from "./applicantScore";
 
 const sql = readFileSync("drizzle/migrations/0036_optional_applicant_score.sql", "utf8");
-const scoreSql = readFileSync("drizzle/migrations/0038_optional_phone_number_score.sql", "utf8");
+const scoreSql = readFileSync("drizzle/migrations/0048_rebalance_applicant_score.sql", "utf8");
 const grants = readFileSync("drizzle/migrations/0037_restrict_applicant_trust_column_grants.sql", "utf8");
 const empty: TrustInputs = { linkedin_url: "", portfolio_url: "", backup_internet: false, backup_internet_note: "", backup_power: false, backup_power_note: "" };
 describe("applicant score rules", () => {
-  const points = { email: 5, phone: 5, id: 20, selfie: 10, cv: 5, profile: 10, video: 8, voice: 4, portfolio: 4, linkedin: 4, speed: 5, backup_internet: 5, backup_power: 5, assessment: 10 };
+  const points = { email: 5, phone: 5, id: 15, selfie: 10, cv: 5, profile: 10, video: 8, voice: 4, portfolio: 4, linkedin: 4, speed: 5, backup_internet: 5, backup_power: 5, assessment: 15 };
   for (const [item, value] of Object.entries(points)) it(`${item} awards ${value} points`, () => {
     expect(SCORE_ITEMS.find((i) => i.item === item)?.points).toBe(value);
     expect(scoreSql).toMatch(new RegExp(`SELECT '${item}',${value},EXISTS`));

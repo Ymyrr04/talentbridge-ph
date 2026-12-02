@@ -39,11 +39,11 @@ describe("compatibility applicant flow rules", () => {
     expect(firstUnanswered(answers)).toBe(34);
     expect(progressInput.safeParse({ answers, position: 34, option_order: createOptionOrder(), timing: {} }).success).toBe(true);
   });
-  it("awards exactly 10 completion points without changing the 100-point total", () => {
-    expect(SCORE_ITEMS.find(item => item.item === "assessment")?.points).toBe(10);
+  it("awards exactly 15 completion points without changing the 100-point total", () => {
+    expect(SCORE_ITEMS.find(item => item.item === "assessment")?.points).toBe(15);
     expect(SCORE_ITEMS.reduce((sum, item) => sum + item.points, 0)).toBe(100);
-    const sql = readFileSync("drizzle/migrations/0046_compatibility_completion_score.sql", "utf8");
-    expect(sql).toContain("SELECT 'assessment',10,EXISTS(SELECT 1 FROM public.compatibility_results WHERE owner_id=_owner)");
+    const sql = readFileSync("drizzle/migrations/0048_rebalance_applicant_score.sql", "utf8");
+    expect(sql).toContain("SELECT 'assessment',15,EXISTS(SELECT 1 FROM public.compatibility_results WHERE owner_id=_owner)");
     expect(sql).not.toContain("assessment_passed_at");
   });
 });
