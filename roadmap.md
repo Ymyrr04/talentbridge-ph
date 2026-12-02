@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Build applicant compatibility welcome, consent, section intros, saved/shuffled answers, keyboard navigation, resume and private thank-you screen; verified all 34 answers, Back edits, desktop/phone layouts, cross-device resume, stable shuffle, both entries and exactly 10 completion points; 147 tests passed and synthetic completion removed.
 - [x] Add Professional Compatibility Profile progress/results storage, restricted completion lookup and server-side submission; verified exact uploaded payload, saved full name, consent, validation, duplicate protection, progress removal, applicant/client/anonymous privacy and admin-only recruiter archetype edits. Confirmed 34 items, 10 metrics and 8 archetypes.
 - [ ] Copy the approved scoring source to supabase/functions/_shared/pcp.ts — blocked by the project's prohibition on new edge-function files.
 - [x] Add private ID/selfie uploads and admin review without Stripe; verified two attempts per rolling 30 days, consent, protected photos, admin approve/reject/name mismatch, 30-point award, client badges, mobile layout and complete synthetic test-data cleanup.

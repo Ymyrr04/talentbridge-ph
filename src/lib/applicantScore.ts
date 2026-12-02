@@ -15,7 +15,7 @@ export const SCORE_ITEMS = [
   { item: "speed", label: "Internet speed ≥ 25 Mbps", points: 5, group: "Work setup" },
   { item: "backup_internet", label: "Backup internet", points: 5, group: "Work setup" },
   { item: "backup_power", label: "Backup power", points: 5, group: "Work setup" },
-  { item: "assessment", label: "Assessment passed", points: 10, group: "Skills", soon: true },
+  { item: "assessment", label: "Professional Compatibility Profile completed", points: 10, group: "Skills", to: "/applicant/compatibility" },
 ] as const;
 
 export type ScoreItem = { item: string; points: number; done: boolean };

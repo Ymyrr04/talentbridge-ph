@@ -18,6 +18,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AdminDashboardRouteImport } from './routes/admin/dashboard'
 import { Route as ApplicantApplicationsRouteImport } from './routes/applicant/applications'
+import { Route as ApplicantCompatibilityRouteImport } from './routes/applicant/compatibility'
 import { Route as ApplicantDashboardRouteImport } from './routes/applicant/dashboard'
 import { Route as ApplicantMessagesRouteImport } from './routes/applicant/messages'
 import { Route as ApplicantScoreRouteImport } from './routes/applicant/score'
@@ -83,6 +84,11 @@ const AdminDashboardRoute = AdminDashboardRouteImport.update({
 const ApplicantApplicationsRoute = ApplicantApplicationsRouteImport.update({
   id: '/applications',
   path: '/applications',
+  getParentRoute: () => ApplicantRouteRoute,
+} as any)
+const ApplicantCompatibilityRoute = ApplicantCompatibilityRouteImport.update({
+  id: '/compatibility',
+  path: '/compatibility',
   getParentRoute: () => ApplicantRouteRoute,
 } as any)
 const ApplicantDashboardRoute = ApplicantDashboardRouteImport.update({
@@ -201,6 +207,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/applicant/applications': typeof ApplicantApplicationsRoute
+  '/applicant/compatibility': typeof ApplicantCompatibilityRoute
   '/applicant/dashboard': typeof ApplicantDashboardRoute
   '/applicant/messages': typeof ApplicantMessagesRoute
   '/applicant/score': typeof ApplicantScoreRoute
@@ -233,6 +240,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/applicant/applications': typeof ApplicantApplicationsRoute
+  '/applicant/compatibility': typeof ApplicantCompatibilityRoute
   '/applicant/dashboard': typeof ApplicantDashboardRoute
   '/applicant/messages': typeof ApplicantMessagesRoute
   '/applicant/score': typeof ApplicantScoreRoute
@@ -266,6 +274,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/applicant/applications': typeof ApplicantApplicationsRoute
+  '/applicant/compatibility': typeof ApplicantCompatibilityRoute
   '/applicant/dashboard': typeof ApplicantDashboardRoute
   '/applicant/messages': typeof ApplicantMessagesRoute
   '/applicant/score': typeof ApplicantScoreRoute
@@ -300,6 +309,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/admin/dashboard'
     | '/applicant/applications'
+    | '/applicant/compatibility'
     | '/applicant/dashboard'
     | '/applicant/messages'
     | '/applicant/score'
@@ -332,6 +342,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/admin/dashboard'
     | '/applicant/applications'
+    | '/applicant/compatibility'
     | '/applicant/dashboard'
     | '/applicant/messages'
     | '/applicant/score'
@@ -364,6 +375,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/admin/dashboard'
     | '/applicant/applications'
+    | '/applicant/compatibility'
     | '/applicant/dashboard'
     | '/applicant/messages'
     | '/applicant/score'
@@ -462,6 +474,13 @@ declare module '@tanstack/react-router' {
       path: '/applications'
       fullPath: '/applicant/applications'
       preLoaderRoute: typeof ApplicantApplicationsRouteImport
+      parentRoute: typeof ApplicantRouteRoute
+    }
+    '/applicant/compatibility': {
+      id: '/applicant/compatibility'
+      path: '/compatibility'
+      fullPath: '/applicant/compatibility'
+      preLoaderRoute: typeof ApplicantCompatibilityRouteImport
       parentRoute: typeof ApplicantRouteRoute
     }
     '/applicant/dashboard': {
@@ -628,6 +647,7 @@ const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
 
 interface ApplicantRouteRouteChildren {
   ApplicantApplicationsRoute: typeof ApplicantApplicationsRoute
+  ApplicantCompatibilityRoute: typeof ApplicantCompatibilityRoute
   ApplicantDashboardRoute: typeof ApplicantDashboardRoute
   ApplicantMessagesRoute: typeof ApplicantMessagesRoute
   ApplicantScoreRoute: typeof ApplicantScoreRoute
@@ -641,6 +661,7 @@ interface ApplicantRouteRouteChildren {
 
 const ApplicantRouteRouteChildren: ApplicantRouteRouteChildren = {
   ApplicantApplicationsRoute: ApplicantApplicationsRoute,
+  ApplicantCompatibilityRoute: ApplicantCompatibilityRoute,
   ApplicantDashboardRoute: ApplicantDashboardRoute,
   ApplicantMessagesRoute: ApplicantMessagesRoute,
   ApplicantScoreRoute: ApplicantScoreRoute,

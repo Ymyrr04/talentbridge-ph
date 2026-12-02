@@ -109,7 +109,7 @@ function ScoreForm({ owner, score, initial, initialPhone }: { owner: string; sco
                   {done ? <Check className="h-4 w-4 shrink-0 text-primary" aria-label="Complete" /> : <Circle className="h-4 w-4 shrink-0 text-muted-foreground" aria-label="Not complete" />}
                   <span className="min-w-0 flex-1 text-sm font-medium">{item.label}</span>
                   <span className="shrink-0 text-xs text-muted-foreground">{item.points} pts</span>
-                  {soon ? <span className="shrink-0 text-xs text-muted-foreground">Coming soon</span> : "to" in item && <Button variant="ghost" size="sm" asChild><Link to={item.to}>{done ? "Manage" : "Complete"}<ArrowUpRight className="h-3 w-3" /></Link></Button>}
+                  {soon ? <span className="shrink-0 text-xs text-muted-foreground">Coming soon</span> : "to" in item && <Button variant="ghost" size="sm" asChild><Link to={item.to}>{item.item === "assessment" ? done ? "View" : "Start" : done ? "Manage" : "Complete"}<ArrowUpRight className="h-3 w-3" /></Link></Button>}
                 </div>
                 {item.item === "speed" && <InternetSpeedTest owner={owner} />}
                 {item.item === "id" && <IdentityVerification owner={owner} />}

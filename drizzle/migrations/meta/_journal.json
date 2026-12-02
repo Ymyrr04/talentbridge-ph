@@ -323,6 +323,13 @@
       "when": 1796222454387,
       "tag": "0045_lock_compatibility_result_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1796222631276,
+      "tag": "0046_compatibility_completion_score",
+      "breakpoints": true
     }
   ]
 }

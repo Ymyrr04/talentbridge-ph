@@ -14,6 +14,7 @@ import { myApplicantProfiles } from "@/lib/applicant";
 import { recommendJobs } from "@/lib/jobRecommendations";
 import { applicantScoreQuery } from "@/lib/applicantScore";
 import { ScoreRing } from "@/components/ApplicantScore";
+import { compatibilityQuery } from "@/lib/compatibilityQuery";
 
 type Job = {
   id: string;
@@ -87,6 +88,7 @@ function Page() {
   });
   const { data: jobs = [] } = useQuery(jobsQuery);
   const { data: score, isError: scoreError } = useQuery(applicantScoreQuery(user.id));
+  const { data: compatibility, isError: compatibilityError } = useQuery(compatibilityQuery(user.id));
   const searching = Boolean(submitted);
   const results = searching ? rankJobs(jobs, submitted) : [];
   const shown = searching
@@ -144,6 +146,10 @@ function Page() {
           <p className="font-semibold">{score ? `Your score: ${score.total} · ${score.level}` : scoreError ? "Could not load your score" : "Loading your score…"}</p>
         </div>
         <Button asChild variant="outline"><Link to="/applicant/score">Raise your score</Link></Button>
+      </div>
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-lg border bg-card p-5">
+        <p className="font-semibold">Professional Compatibility Profile <span className="text-sm font-normal text-muted-foreground">· about 20 minutes</span></p>
+        <Button asChild variant="outline"><Link to="/applicant/compatibility">{compatibility?.completed ? "Completed" : compatibility?.progress?.consent_at ? "Continue" : compatibilityError ? "Try again" : "Start"}</Link></Button>
       </div>
       {!searching && (
         <section className="mb-10" aria-labelledby="recommended-jobs-heading">
