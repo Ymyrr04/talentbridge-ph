@@ -49,10 +49,7 @@ function LoginPage() {
   }
 
   return (
-    <AuthShell
-      title="The world is your talent pool."
-      subtitle="Great work comes from anywhere. Connect with skilled remote professionals ready to work for your business."
-    >
+    <AuthShell title="Welcome back" subtitle="Log in to continue to TalentHub.">
       <form onSubmit={onSubmit} className="space-y-4">
         <div className="space-y-1.5">
           <Label htmlFor="email">Email</Label>

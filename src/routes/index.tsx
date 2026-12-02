@@ -29,10 +29,10 @@ function Index() {
           The marketplace for Filipino remote professionals
         </span>
         <h1 className="mt-6 font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-6xl">
-          Great work, <span className="text-primary">from the Philippines</span> to the world.
+          The world is your <span className="text-primary">talent pool.</span>
         </h1>
         <p className="mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
-          TalentHub connects employers with skilled, vetted Filipino talent ready to work remotely.
+          Great work comes from anywhere. Connect with skilled remote professionals ready to work for your business.
         </p>
         <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           <Button asChild size="lg" className="h-12 px-6">
