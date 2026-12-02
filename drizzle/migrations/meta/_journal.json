@@ -267,6 +267,13 @@
       "when": 1796218394065,
       "tag": "0037_restrict_applicant_trust_column_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1796218580491,
+      "tag": "0038_optional_phone_number_score",
+      "breakpoints": true
     }
   ]
 }

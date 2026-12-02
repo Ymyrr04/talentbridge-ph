@@ -11,6 +11,19 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import { queryOptions } from "@tanstack/react-query";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { PHONE_COUNTRIES, scorePhoneValue, splitScorePhone } from "@/lib/scorePhone";
+
+const scorePhoneQuery = (owner: string) => queryOptions({
+  queryKey: ["score-phone", owner],
+  queryFn: async () => {
+    const { data, error } = await supabase.from("profiles").select("phone").eq("id", owner).single();
+    if (error) throw error;
+    return data.phone;
+  },
+});
+const callingCodes = [...new Set(PHONE_COUNTRIES.map((c) => c.code))];
 
 export const Route = createFileRoute("/applicant/score")({
   head: () => ({ meta: [
@@ -21,7 +34,7 @@ export const Route = createFileRoute("/applicant/score")({
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" },
   ] }),
   loader: async ({ context }) => {
-    await Promise.all([context.queryClient.ensureQueryData(applicantScoreQuery(context.user.id)), context.queryClient.ensureQueryData(applicantTrustQuery(context.user.id))]);
+    await Promise.all([context.queryClient.ensureQueryData(applicantScoreQuery(context.user.id)), context.queryClient.ensureQueryData(applicantTrustQuery(context.user.id)), context.queryClient.ensureQueryData(scorePhoneQuery(context.user.id))]);
   },
   component: ScorePage,
 });
@@ -30,11 +43,14 @@ function ScorePage() {
   const { user } = Route.useRouteContext();
   const { data: score } = useSuspenseQuery(applicantScoreQuery(user.id));
   const { data: trust } = useSuspenseQuery(applicantTrustQuery(user.id));
-  return <ScoreForm key={user.id} owner={user.id} score={score} initial={trust} />;
+  const { data: phone } = useSuspenseQuery(scorePhoneQuery(user.id));
+  return <ScoreForm key={user.id} owner={user.id} score={score} initial={trust} initialPhone={phone} />;
 }
 
-function ScoreForm({ owner, score, initial }: { owner: string; score: { total: number; level: string; breakdown: { item: string; done: boolean }[] }; initial: TrustRecord | null }) {
+function ScoreForm({ owner, score, initial, initialPhone }: { owner: string; score: { total: number; level: string; breakdown: { item: string; done: boolean }[] }; initial: TrustRecord | null; initialPhone: string | null }) {
   const qc = useQueryClient();
+  const [phone, setPhone] = useState(() => splitScorePhone(initialPhone));
+  const [phoneDirty, setPhoneDirty] = useState(false);
   const [values, setValues] = useState<TrustInputs>({
     linkedin_url: initial?.linkedin_url ?? "", portfolio_url: initial?.portfolio_url ?? "",
     backup_internet: initial?.backup_internet ?? false, backup_internet_note: initial?.backup_internet_note ?? "",
@@ -47,6 +63,7 @@ function ScoreForm({ owner, score, initial }: { owner: string; score: { total: n
     setBusy(true);
     try {
       const payload = trustPayload(values);
+      const phoneValue = phoneDirty ? scorePhoneValue(phone.code, phone.number) : initialPhone;
       // Only applicant-editable columns are sent; verification columns never enter this payload.
       const { data: existing, error: readError } = await supabase.from("applicant_trust").select("owner_id").eq("owner_id", owner).maybeSingle();
       if (readError) throw readError;
@@ -54,6 +71,12 @@ function ScoreForm({ owner, score, initial }: { owner: string; score: { total: n
         ? await supabase.from("applicant_trust").update(payload).eq("owner_id", owner)
         : await supabase.from("applicant_trust").insert({ owner_id: owner, ...payload });
       if (error) throw error;
+      if (phoneDirty) {
+        const { error: phoneError } = await supabase.from("profiles").update({ phone: phoneValue }).eq("id", owner);
+        if (phoneError) throw phoneError;
+      }
+      await Promise.all([qc.invalidateQueries({ queryKey: ["score-phone", owner] }), qc.invalidateQueries({ queryKey: ["profile-full", owner] })]);
+      setPhoneDirty(false);
       await Promise.all([qc.invalidateQueries({ queryKey: ["applicant-score"] }), qc.invalidateQueries({ queryKey: ["applicant-trust", owner] }), qc.invalidateQueries({ queryKey: ["browse-talent"] }), qc.invalidateQueries({ queryKey: ["incoming-applications"] })]);
       setDirty(false);
       toast.success("Your score details have been saved.");
@@ -86,6 +109,16 @@ function ScoreForm({ owner, score, initial }: { owner: string; score: { total: n
                   <span className="shrink-0 text-xs text-muted-foreground">{item.points} pts</span>
                   {soon ? <span className="shrink-0 text-xs text-muted-foreground">Coming soon</span> : "to" in item && <Button variant="ghost" size="sm" asChild><Link to={item.to}>{done ? "Manage" : "Complete"}<ArrowUpRight className="h-3 w-3" /></Link></Button>}
                 </div>
+                {item.item === "phone" && <div className="mt-3 space-y-2 pl-7">
+                  <div className="flex min-w-0 gap-2">
+                    <Select value={phone.code} onValueChange={(code) => { setPhone((v) => ({ ...v, code })); setPhoneDirty(true); setDirty(true); }}>
+                      <SelectTrigger aria-label="Country code" className="w-28 shrink-0"><SelectValue>{phone.code}</SelectValue></SelectTrigger>
+                      <SelectContent>{callingCodes.map((code) => <SelectItem key={code} value={code}>{code} · {PHONE_COUNTRIES.filter((c) => c.code === code).map((c) => c.label).join(" / ")}</SelectItem>)}</SelectContent>
+                    </Select>
+                    <Input aria-label="Phone number" type="tel" inputMode="numeric" autoComplete="tel-national" className="min-w-0" placeholder="Phone number" value={phone.number} onChange={(e) => { setPhone((v) => ({ ...v, number: e.target.value })); setPhoneDirty(true); setDirty(true); }} />
+                  </div>
+                  <p className="text-xs text-muted-foreground">Optional. Only TalentHub can see this. Clients never see your number.</p>
+                </div>}
                 {linkKey && <div className="mt-3 pl-7"><Label htmlFor={linkKey} className="sr-only">{item.label}</Label><Input id={linkKey} type="url" placeholder="https://" maxLength={300} value={values[linkKey]} onChange={(e) => set(linkKey, e.target.value)} /></div>}
                 {backupKey && <div className="mt-3 space-y-3 pl-7">
                   <Label className="flex items-center gap-2"><Checkbox checked={values[backupKey]} onCheckedChange={(v) => set(backupKey, v === true)} />I have {item.label.toLowerCase()}</Label>
