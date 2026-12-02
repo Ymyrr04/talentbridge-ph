@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Replace client work-style summaries with consent-gated archetypes and verify sharing/access controls.
 - [x] Add admin compatibility list/detail, saved calibration judgments and applicant links; verified real submission, 8 ranked archetypes, 3 explanations, judgment persistence, protected scored results, applicant/client privacy and desktop/mobile layouts; synthetic result removed.
 - [x] Build applicant compatibility welcome, consent, section intros, saved/shuffled answers, keyboard navigation, resume and private thank-you screen; verified all 34 answers, Back edits, desktop/phone layouts, cross-device resume, stable shuffle, both entries and exactly 10 completion points; 147 tests passed and synthetic completion removed.
 - [x] Add Professional Compatibility Profile progress/results storage, restricted completion lookup and server-side submission; verified exact uploaded payload, saved full name, consent, validation, duplicate protection, progress removal, applicant/client/anonymous privacy and admin-only recruiter archetype edits. Confirmed 34 items, 10 metrics and 8 archetypes.

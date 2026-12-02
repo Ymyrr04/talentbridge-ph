@@ -125,7 +125,7 @@ export function CompatibilityFlow({ owner, name, initial, completedAt: initialCo
       "You can go back and change an earlier answer.",
       "Your progress is saved, so you can take a break and come back.",
     ].map(tip => <li key={tip} className="flex gap-3"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{tip}</li>)}</ul>
-    <Label className="flex items-start gap-3 text-sm leading-relaxed"><Checkbox checked={consent} onCheckedChange={value => setConsent(value === true)} className="mt-1 shrink-0" />I agree that TalentHub may use my answers to understand my work preferences, and share a work style summary with employers I apply to. Scores and internal notes are never shared.</Label>
+    <Label className="flex items-start gap-3 text-sm leading-relaxed"><Checkbox checked={consent} onCheckedChange={value => setConsent(value === true)} className="mt-1 shrink-0" />I agree that TalentHub may use my answers to understand my work preferences, and share my working style archetypes with employers I apply to. Scores and internal notes are never shared.</Label>
     <Button className="mt-7" disabled={!consent || busy} onClick={() => { void begin(); }}>{busy ? <Loader2 className="animate-spin" /> : null}Start<ArrowRight /></Button>
   </div>;
 

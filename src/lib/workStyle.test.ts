@@ -1,18 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { parseWorkStyle } from "./workStyle";
-import { METRICS } from "./pcp";
 
 describe("parseWorkStyle", () => {
-  it("keeps only allowed fields and orders metrics like the question bank", () => {
-    const names = (METRICS as { name: string }[]).map(m => m.name);
+  it("exposes actual saved archetype names without private scores or answers", () => {
     const parsed = parseWorkStyle({
-      manage: "Give space", looking_for: ["A"], archetypes: [{ name: "x" }], flags: ["f"],
-      metrics: [{ name: names[1], left_pole: "L", right_pole: "R", result: "Flexible", score_1_to_5: 3 }, { name: names[0], result: "Leans: L" }],
+      clear_match: "Independent Innovator", blend: null,
+      ranking: [{ name: "Independent Innovator", resemblance_pct: 95, why: ["private"] }, { name: "Agile Operator" }],
+      flags: ["f"], answers: { A1: 5 }, recruiter_archetype: "private", metrics: { score: 3 },
     });
-    expect(parsed).not.toHaveProperty("archetypes");
-    expect(parsed).not.toHaveProperty("flags");
-    expect(parsed?.metrics.map(m => m.name)).toEqual([names[0], names[1]]);
-    expect(parsed?.metrics[1]).not.toHaveProperty("score_1_to_5");
+    expect(parsed).toEqual({ clear_match: "Independent Innovator", blend: [], ranking: [{ name: "Independent Innovator" }, { name: "Agile Operator" }] });
+  });
+  it("preserves saved blend names and limits the ranking to three known archetypes", () => {
+    const parsed = parseWorkStyle({ blend: ["Structured Executor", "Thoughtful Analyst", "unknown"], ranking: ["Structured Executor", "Thoughtful Analyst", "Direct Driver", "Agile Operator"].map(name => ({ name })) });
+    expect(parsed?.blend).toEqual(["Structured Executor", "Thoughtful Analyst"]);
+    expect(parsed?.ranking.map(a => a.name)).toEqual(["Structured Executor", "Thoughtful Analyst", "Direct Driver"]);
   });
   it("returns null when nothing is shared", () => { expect(parseWorkStyle(null)).toBeNull(); });
+  it("rejects unknown archetypes and legacy summaries", () => { expect(parseWorkStyle({ clear_match: "unknown", manage: "Give space" })).toBeNull(); });
 });

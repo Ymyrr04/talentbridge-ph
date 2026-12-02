@@ -10,7 +10,13 @@ function useSharingMutation(owner: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: setCompatibilitySharing,
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["compatibility-sharing", owner] }),
+    onSuccess: async () => {
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ["compatibility-sharing", owner] }),
+        qc.invalidateQueries({ queryKey: ["work-style"] }),
+        qc.invalidateQueries({ queryKey: ["incoming-application-work-style"] }),
+      ]);
+    },
     onError: () => { toast.error("Could not update sharing. Please try again."); },
   });
 }
@@ -24,8 +30,8 @@ export function CompatibilitySharing({ owner }: { owner: string }) {
   return <section className="mx-auto mb-12 max-w-3xl space-y-6" aria-labelledby="employers-see-heading">
     <div className="flex items-start justify-between gap-4 rounded-lg border bg-card p-5">
       <div className="min-w-0">
-        <Label htmlFor="share-work-style" className="font-semibold">Share my work style summary</Label>
-        <p className="mt-1 text-sm text-muted-foreground">{shared ? "Employers you apply to can see the summary below." : "Employers can't see your summary right now."} Scores and internal notes are never shared.</p>
+        <Label htmlFor="share-work-style" className="font-semibold">Share my archetypes</Label>
+        <p className="mt-1 text-sm text-muted-foreground">{shared ? "Employers you apply to can see the archetypes below." : "Employers can't see your archetypes right now."} Scores and internal notes are never shared.</p>
       </div>
       <Switch id="share-work-style" checked={shared} disabled={!sharing || mutation.isPending} onCheckedChange={v => mutation.mutate(v)} className="shrink-0" />
     </div>
@@ -42,7 +48,7 @@ export function CompatibilitySharePrompt({ owner }: { owner: string }) {
   const mutation = useSharingMutation(owner);
   if (!sharing || sharing.shared_at || sharing.prompt_dismissed_at) return null;
   return <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-primary/40 bg-card p-5">
-    <p className="min-w-0 font-semibold">Share your work style summary with employers you apply to?</p>
+    <p className="min-w-0 font-semibold">Share your archetypes with employers you apply to?</p>
     <div className="flex gap-2">
       <Button variant="ghost" disabled={mutation.isPending} onClick={() => mutation.mutate(false)}>Not now</Button>
       <Button disabled={mutation.isPending} onClick={() => mutation.mutate(true)}>Share</Button>

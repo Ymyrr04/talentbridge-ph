@@ -1,35 +1,28 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { METRICS } from "@/lib/pcp";
+import { ARCHETYPES } from "@/lib/pcp";
 
-export type WorkStyleMetric = { name: string; left_pole: string | null; right_pole: string | null; result: string | null };
 export type WorkStyleSummary = {
-  manage: string | null; communicate: string | null; onboard: string | null; comfort_with_change: string | null;
-  looking_for: string[]; preferences: string | null; metrics: WorkStyleMetric[];
+  clear_match: string | null; blend: string[]; ranking: { name: string }[];
 };
 
-const str = (v: unknown) => (typeof v === "string" && v.trim() ? v : null);
+const archetypeName = (v: unknown) => typeof v === "string" && ARCHETYPES.some((a: { name: string }) => a.name === v) ? v : null;
 
-/** Keeps only the allowed summary fields, in the question bank's metric order. */
+/** Only saved archetype names cross this boundary; scores and internal details stay private. */
 export function parseWorkStyle(raw: unknown): WorkStyleSummary | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const r = raw as Record<string, unknown>;
-  const order = (METRICS as { name: string }[]).map(m => m["name"]);
-  const metrics = (Array.isArray(r["metrics"]) ? r["metrics"] : [])
-    .map(m => (m && typeof m === "object" ? m as Record<string, unknown> : {}))
-    .map(m => ({ name: str(m["name"]) ?? "", left_pole: str(m["left_pole"]), right_pole: str(m["right_pole"]), result: str(m["result"]) }))
-    .filter(m => m.name)
-    .sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
-  return {
-    manage: str(r["manage"]), communicate: str(r["communicate"]), onboard: str(r["onboard"]),
-    comfort_with_change: str(r["comfort_with_change"]),
-    looking_for: Array.isArray(r["looking_for"]) ? r["looking_for"].filter((x): x is string => typeof x === "string") : [],
-    preferences: str(r["preferences"]), metrics,
-  };
+  const blend = (Array.isArray(r["blend"]) ? r["blend"] : []).map(archetypeName).filter((name): name is string => name !== null);
+  const ranking = (Array.isArray(r["ranking"]) ? r["ranking"] : []).flatMap(item => {
+    const name = archetypeName(item && typeof item === "object" ? (item as Record<string, unknown>)["name"] : null);
+    return name ? [{ name }] : [];
+  }).slice(0, 3);
+  const clear_match = archetypeName(r["clear_match"]);
+  return clear_match || blend.length || ranking.length ? { clear_match, blend, ranking } : null;
 }
 
 export const workStyleQuery = (owner: string) => queryOptions({
-  queryKey: ["work-style", owner],
+  queryKey: ["work-style", "archetypes", owner],
   queryFn: async () => {
     const { data, error } = await supabase.rpc("compatibility_summary", { _owner: owner });
     if (error) throw error;
