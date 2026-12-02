@@ -26,7 +26,7 @@ function Index() {
       </header>
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-6 py-16 text-center">
         <span className="rounded-full border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
-          The marketplace for Filipino remote professionals
+          The marketplace for remote professionals worldwide
         </span>
         <h1 className="mt-6 font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-6xl">
           The world is your <span className="text-primary">talent pool.</span>
