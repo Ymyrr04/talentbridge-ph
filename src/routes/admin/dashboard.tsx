@@ -27,6 +27,7 @@ import {
 import { JOB_STATUS_LABEL } from "@/lib/client";
 import { AdminAnalytics } from "@/components/AdminAnalytics";
 import { AdminJobPosts } from "@/components/AdminJobPosts";
+import { AdminIdentityReviews } from "@/components/AdminIdentityReviews";
 
 export const Route = createFileRoute("/admin/dashboard")({
   head: () => ({ meta: [{ title: "Admin Dashboard — TalentHub" }, { name: "description", content: "Admin Dashboard for your TalentHub remote talent marketplace account." }, { property: "og:title", content: "Admin Dashboard — TalentHub" }, { property: "og:description", content: "Admin Dashboard for your TalentHub remote talent marketplace account." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -189,6 +190,7 @@ function Page() {
       </section>
 
       <AdminJobPosts data={data} />
+      <AdminIdentityReviews data={data} />
 
       <section>
         <h2 className="mb-3 font-display text-lg font-semibold">Applicants and clients in detail</h2>

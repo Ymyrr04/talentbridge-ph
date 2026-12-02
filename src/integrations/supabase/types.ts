@@ -316,6 +316,64 @@ export type Database = {
           },
         ]
       }
+      id_verifications: {
+        Row: {
+          consent_at: string
+          created_at: string
+          id: string
+          id_path: string
+          owner_id: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          selfie_path: string
+          status: string
+          submitted_at: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          consent_at?: string
+          created_at?: string
+          id?: string
+          id_path: string
+          owner_id: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          selfie_path: string
+          status?: string
+          submitted_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          consent_at?: string
+          created_at?: string
+          id?: string
+          id_path?: string
+          owner_id?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          selfie_path?: string
+          status?: string
+          submitted_at?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "id_verifications_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "id_verifications_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       job_applications: {
         Row: {
           applicant_id: string
@@ -677,6 +735,10 @@ export type Database = {
         Args: { _id: string; _status: string }
         Returns: undefined
       }
+      admin_review_id_verification: {
+        Args: { _decision: string; _id: string }
+        Returns: undefined
+      }
       applicant_score: {
         Args: { _owner: string }
         Returns: {
@@ -710,6 +772,28 @@ export type Database = {
         }
         Returns: string
       }
+      begin_id_verification: {
+        Args: { _owner: string }
+        Returns: {
+          consent_at: string
+          created_at: string
+          id: string
+          id_path: string
+          owner_id: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          selfie_path: string
+          status: string
+          submitted_at: string | null
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "id_verifications"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       browse_jobs: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -735,6 +819,13 @@ export type Database = {
           role_title: string
           score: number
           updated_at: string
+        }[]
+      }
+      browse_talent_identity: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id_verified: boolean
+          profile_id: string
         }[]
       }
       claim_suggestion_run: {
@@ -771,6 +862,15 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      identity_photo_read_allowed: { Args: { _path: string }; Returns: boolean }
+      identity_upload_allowed: { Args: { _path: string }; Returns: boolean }
+      incoming_application_identity: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          application_id: string
+          id_verified: boolean
+        }[]
       }
       incoming_application_internet: {
         Args: Record<PropertyKey, never>
@@ -900,6 +1000,10 @@ export type Database = {
       start_conversation: {
         Args: { _application_id: string; _body: string }
         Returns: string
+      }
+      submit_id_verification: {
+        Args: { _id: string; _owner: string }
+        Returns: undefined
       }
       suggest_tools: {
         Args: { _q: string }

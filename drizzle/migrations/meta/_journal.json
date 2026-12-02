@@ -281,6 +281,13 @@
       "when": 1796218837232,
       "tag": "0039_applicant_internet_speed_tests",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796220398684,
+      "tag": "0040_private_manual_identity_verification",
+      "breakpoints": true
     }
   ]
 }

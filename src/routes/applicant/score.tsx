@@ -15,6 +15,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PHONE_COUNTRIES, scorePhoneValue, splitScorePhone } from "@/lib/scorePhone";
 import { InternetSpeedTest } from "@/components/InternetSpeedTest";
+import { IdentityVerification } from "@/components/IdentityVerification";
 
 const scorePhoneQuery = (owner: string) => queryOptions({
   queryKey: ["score-phone", owner],
@@ -111,6 +112,8 @@ function ScoreForm({ owner, score, initial, initialPhone }: { owner: string; sco
                   {soon ? <span className="shrink-0 text-xs text-muted-foreground">Coming soon</span> : "to" in item && <Button variant="ghost" size="sm" asChild><Link to={item.to}>{done ? "Manage" : "Complete"}<ArrowUpRight className="h-3 w-3" /></Link></Button>}
                 </div>
                 {item.item === "speed" && <InternetSpeedTest owner={owner} />}
+                {item.item === "id" && <IdentityVerification owner={owner} />}
+                {item.item === "selfie" && <p className="mt-3 pl-7 text-xs text-muted-foreground">Included in your ID verification. Both are checked together.</p>}
                 {item.item === "phone" && <div className="mt-3 space-y-2 pl-7">
                   <div className="flex min-w-0 gap-2">
                     <Select value={phone.code} onValueChange={(code) => { setPhone((v) => ({ ...v, code })); setPhoneDirty(true); setDirty(true); }}>

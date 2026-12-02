@@ -4,8 +4,8 @@ import { supabase } from "@/integrations/supabase/client";
 export const SCORE_ITEMS = [
   { item: "email", label: "Email confirmed", points: 5, group: "Identity", to: "/applicant/settings" },
   { item: "phone", label: "Phone number added", points: 5, group: "Identity" },
-  { item: "id", label: "ID verified", points: 20, group: "Identity", soon: true },
-  { item: "selfie", label: "Selfie verified", points: 10, group: "Identity", soon: true },
+  { item: "id", label: "ID verified", points: 20, group: "Identity" },
+  { item: "selfie", label: "Selfie verified", points: 10, group: "Identity" },
   { item: "cv", label: "CV uploaded", points: 5, group: "Profile", to: "/applicant/settings" },
   { item: "profile", label: "Complete published profile", points: 10, group: "Profile", to: "/applicant/profiles" },
   { item: "video", label: "Intro video", points: 8, group: "Profile", to: "/applicant/profiles" },

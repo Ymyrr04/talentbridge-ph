@@ -1,11 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Search, Users } from "lucide-react";
 import { EmptyState, PageHeader } from "@/components/AppShell";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { ScoreBadge } from "@/components/ApplicantScore";
+import { IdVerifiedBadge } from "@/components/IdVerifiedBadge";
+import { clientTalentIdentityQuery } from "@/lib/identityVerification";
 
 const talentQuery = queryOptions({
   queryKey: ["browse-talent"],
@@ -24,6 +26,7 @@ export const Route = createFileRoute("/client/browse")({
 
 function BrowsePage() {
   const { data } = useSuspenseQuery(talentQuery);
+  const { data: identity } = useQuery(clientTalentIdentityQuery);
   const [q, setQ] = useState("");
   const term = q.trim().toLowerCase();
   const list = term ? data.filter((t) => t.role_title.toLowerCase().includes(term)) : data;
@@ -57,6 +60,7 @@ function BrowsePage() {
                     ${Number(t.hourly_rate).toLocaleString()}<span className="text-sm font-normal text-muted-foreground">/hr</span>
                   </p>
                   <div className="mt-3"><ScoreBadge score={t.score} level={t.level} showScore={false} /></div>
+                  {identity?.[t.id] && <div className="mt-2"><IdVerifiedBadge /></div>}
                 </div>
               ))}
             </div>
