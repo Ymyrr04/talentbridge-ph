@@ -199,7 +199,7 @@ function ClientApplicationsPage() {
                     </span>
                     <ScoreBadge score={a.score} level={a.level} />
                     {identity?.[a.id] && <IdVerifiedBadge />}
-                    {workStyle?.[a.id] && <span className="w-fit rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">Work style</span>}
+                    {workStyle?.[a.id] && <span className="w-fit rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">Archetypes</span>}
                   </button>
                 ))
               )}
