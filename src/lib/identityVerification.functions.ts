@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { startIdentityInput, submitIdentityInput } from "@/lib/identityVerification";
+import { startIdentityInput, submitIdentityInput } from "@/lib/identityVerificationRules";
 
 export const startIdVerification = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])

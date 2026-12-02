@@ -288,6 +288,13 @@
       "when": 1796220398684,
       "tag": "0040_private_manual_identity_verification",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1796220672339,
+      "tag": "0041_lock_identity_verification_grants",
+      "breakpoints": true
     }
   ]
 }

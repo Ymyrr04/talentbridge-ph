@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { identityAttemptsRemaining, validateIdentityPhoto, startIdentityInput, reviewIdentityInput } from "./identityVerification";
+import { identityAttemptsRemaining, validateIdentityPhoto, startIdentityInput, reviewIdentityInput } from "./identityVerificationRules";
 
 const sql = readFileSync("drizzle/migrations/0040_private_manual_identity_verification.sql", "utf8");
+const grants = readFileSync("drizzle/migrations/0041_lock_identity_verification_grants.sql", "utf8");
 describe("private manual identity verification", () => {
   it("allows exactly two attempts in a rolling 30-day window", () => {
     const now = new Date("2026-12-02T14:00:00Z");
@@ -42,6 +43,8 @@ describe("private manual identity verification", () => {
     expect(sql).toContain("(v.owner_id=auth.uid() OR public.has_role(auth.uid(),'admin'))");
     expect(sql).not.toContain("GRANT INSERT ON public.id_verifications TO authenticated");
     expect(sql).toContain("GRANT ALL ON public.id_verifications TO service_role");
+    expect(grants).toContain("REVOKE ALL ON public.id_verifications FROM PUBLIC,anon,authenticated;");
+    expect(grants).toContain("GRANT SELECT ON public.id_verifications TO authenticated;");
   });
   it("returns only a boolean badge with the permitted profile or application ID", () => {
     expect(sql).toContain("RETURNS TABLE(application_id uuid,id_verified boolean)");
