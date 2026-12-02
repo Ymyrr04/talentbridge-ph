@@ -295,6 +295,34 @@
       "when": 1796220672339,
       "tag": "0041_lock_identity_verification_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1796222096232,
+      "tag": "0042_professional_compatibility_storage",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1796222136445,
+      "tag": "0043_serialize_compatibility_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1796222292142,
+      "tag": "0044_compatibility_completion_timestamp",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1796222454387,
+      "tag": "0045_lock_compatibility_result_grants",
+      "breakpoints": true
     }
   ]
 }

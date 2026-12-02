@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Add Professional Compatibility Profile progress/results storage, restricted completion lookup and server-side submission; verified exact uploaded payload, saved full name, consent, validation, duplicate protection, progress removal, applicant/client/anonymous privacy and admin-only recruiter archetype edits. Confirmed 34 items, 10 metrics and 8 archetypes.
+- [ ] Copy the approved scoring source to supabase/functions/_shared/pcp.ts — blocked by the project's prohibition on new edge-function files.
 - [x] Add private ID/selfie uploads and admin review without Stripe; verified two attempts per rolling 30 days, consent, protected photos, admin approve/reject/name mismatch, 30-point award, client badges, mobile layout and complete synthetic test-data cleanup.
 - [x] Add optional speed test with progress, protected saving, 3-tests-per-day limit, retest reminder and client preview; verified real download/upload, saved points, cancellation, limit/validation, privacy, mobile and test-data cleanup.
 - [x] Replace verified-phone scoring with optional number entry; verified 5-point phone/20-point ID weights, digit/length toasts, save/remove, mobile layout, and client privacy.

@@ -266,6 +266,90 @@ export type Database = {
           },
         ]
       }
+      compatibility_progress: {
+        Row: {
+          answers: NonNullable<Json>
+          consent_at: string | null
+          option_order: NonNullable<Json>
+          owner_id: string
+          position: number
+          started_at: string
+          timing: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          answers?: NonNullable<Json>
+          consent_at?: string | null
+          option_order?: NonNullable<Json>
+          owner_id?: string
+          position?: number
+          started_at?: string
+          timing?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          answers?: NonNullable<Json>
+          consent_at?: string | null
+          option_order?: NonNullable<Json>
+          owner_id?: string
+          position?: number
+          started_at?: string
+          timing?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "compatibility_progress_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      compatibility_results: {
+        Row: {
+          answers: NonNullable<Json>
+          completed_at: string
+          minutes_taken: number
+          option_order: NonNullable<Json>
+          owner_id: string
+          recruiter_archetype: string | null
+          result: NonNullable<Json>
+          version: string
+        }
+        ComputedFields: never
+        Insert: {
+          answers: NonNullable<Json>
+          completed_at?: string
+          minutes_taken: number
+          option_order: NonNullable<Json>
+          owner_id: string
+          recruiter_archetype?: string | null
+          result: NonNullable<Json>
+          version: string
+        }
+        Update: {
+          answers?: NonNullable<Json>
+          completed_at?: string
+          minutes_taken?: number
+          option_order?: NonNullable<Json>
+          owner_id?: string
+          recruiter_archetype?: string | null
+          result?: NonNullable<Json>
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "compatibility_results_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       conversations: {
         Row: {
           applicant_id: string
@@ -837,6 +921,16 @@ export type Database = {
         Args: { _profile_id: string }
         Returns: boolean
       }
+      complete_compatibility: {
+        Args: {
+          _minutes: number
+          _owner: string
+          _result: Json
+          _snapshot: Json
+          _version: string
+        }
+        Returns: undefined
+      }
       get_open_job: {
         Args: { _id: string }
         Returns: {
@@ -855,6 +949,10 @@ export type Database = {
           time_zones: string[]
           title: string
         }[]
+      }
+      has_completed_compatibility: {
+        Args: { _owner: string }
+        Returns: boolean
       }
       has_role: {
         Args: {
