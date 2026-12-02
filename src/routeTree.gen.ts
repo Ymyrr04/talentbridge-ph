@@ -31,6 +31,8 @@ import { Route as ClientPricingRouteImport } from './routes/client/pricing'
 import { Route as ClientSettingsRouteImport } from './routes/client/settings'
 import { Route as SignupApplicantRouteImport } from './routes/signup/applicant'
 import { Route as SignupClientRouteImport } from './routes/signup/client'
+import { Route as AdminCompatibilityIndexRouteImport } from './routes/admin/compatibility.index'
+import { Route as AdminCompatibilityOwnerIdRouteImport } from './routes/admin/compatibility.$ownerId'
 import { Route as ApplicantJobsIndexRouteImport } from './routes/applicant/jobs/index'
 import { Route as ApplicantJobsIdRouteImport } from './routes/applicant/jobs/$id'
 import { Route as ApplicantProfilesIndexRouteImport } from './routes/applicant/profiles/index'
@@ -151,6 +153,17 @@ const SignupClientRoute = SignupClientRouteImport.update({
   path: '/signup/client',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminCompatibilityIndexRoute = AdminCompatibilityIndexRouteImport.update({
+  id: '/compatibility/',
+  path: '/compatibility/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminCompatibilityOwnerIdRoute =
+  AdminCompatibilityOwnerIdRouteImport.update({
+    id: '/compatibility/$ownerId',
+    path: '/compatibility/$ownerId',
+    getParentRoute: () => AdminRouteRoute,
+  } as any)
 const ApplicantJobsIndexRoute = ApplicantJobsIndexRouteImport.update({
   id: '/jobs/',
   path: '/jobs/',
@@ -220,9 +233,11 @@ export interface FileRoutesByFullPath {
   '/client/settings': typeof ClientSettingsRoute
   '/signup/applicant': typeof SignupApplicantRoute
   '/signup/client': typeof SignupClientRoute
+  '/admin/compatibility/$ownerId': typeof AdminCompatibilityOwnerIdRoute
   '/applicant/jobs/$id': typeof ApplicantJobsIdRoute
   '/applicant/profiles/new': typeof ApplicantProfilesNewRoute
   '/client/jobs/new': typeof ClientJobsNewRoute
+  '/admin/compatibility/': typeof AdminCompatibilityIndexRoute
   '/applicant/jobs/': typeof ApplicantJobsIndexRoute
   '/applicant/profiles/': typeof ApplicantProfilesIndexRoute
   '/client/jobs/': typeof ClientJobsIndexRoute
@@ -253,9 +268,11 @@ export interface FileRoutesByTo {
   '/client/settings': typeof ClientSettingsRoute
   '/signup/applicant': typeof SignupApplicantRoute
   '/signup/client': typeof SignupClientRoute
+  '/admin/compatibility/$ownerId': typeof AdminCompatibilityOwnerIdRoute
   '/applicant/jobs/$id': typeof ApplicantJobsIdRoute
   '/applicant/profiles/new': typeof ApplicantProfilesNewRoute
   '/client/jobs/new': typeof ClientJobsNewRoute
+  '/admin/compatibility': typeof AdminCompatibilityIndexRoute
   '/applicant/jobs': typeof ApplicantJobsIndexRoute
   '/applicant/profiles': typeof ApplicantProfilesIndexRoute
   '/client/jobs': typeof ClientJobsIndexRoute
@@ -287,9 +304,11 @@ export interface FileRoutesById {
   '/client/settings': typeof ClientSettingsRoute
   '/signup/applicant': typeof SignupApplicantRoute
   '/signup/client': typeof SignupClientRoute
+  '/admin/compatibility/$ownerId': typeof AdminCompatibilityOwnerIdRoute
   '/applicant/jobs/$id': typeof ApplicantJobsIdRoute
   '/applicant/profiles/new': typeof ApplicantProfilesNewRoute
   '/client/jobs/new': typeof ClientJobsNewRoute
+  '/admin/compatibility/': typeof AdminCompatibilityIndexRoute
   '/applicant/jobs/': typeof ApplicantJobsIndexRoute
   '/applicant/profiles/': typeof ApplicantProfilesIndexRoute
   '/client/jobs/': typeof ClientJobsIndexRoute
@@ -322,9 +341,11 @@ export interface FileRouteTypes {
     | '/client/settings'
     | '/signup/applicant'
     | '/signup/client'
+    | '/admin/compatibility/$ownerId'
     | '/applicant/jobs/$id'
     | '/applicant/profiles/new'
     | '/client/jobs/new'
+    | '/admin/compatibility/'
     | '/applicant/jobs/'
     | '/applicant/profiles/'
     | '/client/jobs/'
@@ -355,9 +376,11 @@ export interface FileRouteTypes {
     | '/client/settings'
     | '/signup/applicant'
     | '/signup/client'
+    | '/admin/compatibility/$ownerId'
     | '/applicant/jobs/$id'
     | '/applicant/profiles/new'
     | '/client/jobs/new'
+    | '/admin/compatibility'
     | '/applicant/jobs'
     | '/applicant/profiles'
     | '/client/jobs'
@@ -388,9 +411,11 @@ export interface FileRouteTypes {
     | '/client/settings'
     | '/signup/applicant'
     | '/signup/client'
+    | '/admin/compatibility/$ownerId'
     | '/applicant/jobs/$id'
     | '/applicant/profiles/new'
     | '/client/jobs/new'
+    | '/admin/compatibility/'
     | '/applicant/jobs/'
     | '/applicant/profiles/'
     | '/client/jobs/'
@@ -567,6 +592,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignupClientRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/compatibility/': {
+      id: '/admin/compatibility/'
+      path: '/compatibility'
+      fullPath: '/admin/compatibility/'
+      preLoaderRoute: typeof AdminCompatibilityIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/compatibility/$ownerId': {
+      id: '/admin/compatibility/$ownerId'
+      path: '/compatibility/$ownerId'
+      fullPath: '/admin/compatibility/$ownerId'
+      preLoaderRoute: typeof AdminCompatibilityOwnerIdRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/applicant/jobs/': {
       id: '/applicant/jobs/'
       path: '/jobs'
@@ -635,10 +674,14 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteRouteChildren {
   AdminDashboardRoute: typeof AdminDashboardRoute
+  AdminCompatibilityOwnerIdRoute: typeof AdminCompatibilityOwnerIdRoute
+  AdminCompatibilityIndexRoute: typeof AdminCompatibilityIndexRoute
 }
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminDashboardRoute: AdminDashboardRoute,
+  AdminCompatibilityOwnerIdRoute: AdminCompatibilityOwnerIdRoute,
+  AdminCompatibilityIndexRoute: AdminCompatibilityIndexRoute,
 }
 
 const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(

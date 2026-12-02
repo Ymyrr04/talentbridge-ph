@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { ChevronDown, ChevronUp, Download, FileText, Search } from "lucide-react";
@@ -28,6 +28,7 @@ import { JOB_STATUS_LABEL } from "@/lib/client";
 import { AdminAnalytics } from "@/components/AdminAnalytics";
 import { AdminJobPosts } from "@/components/AdminJobPosts";
 import { AdminIdentityReviews } from "@/components/AdminIdentityReviews";
+import { AdminCompatibilityLink } from "@/components/AdminCompatibilityLink";
 
 export const Route = createFileRoute("/admin/dashboard")({
   head: () => ({ meta: [{ title: "Admin Dashboard — TalentHub" }, { name: "description", content: "Admin Dashboard for your TalentHub remote talent marketplace account." }, { property: "og:title", content: "Admin Dashboard — TalentHub" }, { property: "og:description", content: "Admin Dashboard for your TalentHub remote talent marketplace account." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -120,6 +121,7 @@ function Page() {
         title="Admin Dashboard"
         subtitle={`${roleCounts.applicant} applicant${roleCounts.applicant === 1 ? "" : "s"} · ${roleCounts.client} client${roleCounts.client === 1 ? "" : "s"} · ${data.jobs.length} job post${data.jobs.length === 1 ? "" : "s"}`}
       />
+      <Button asChild variant="outline" className="mb-6"><Link to="/admin/compatibility">Compatibility profiles</Link></Button>
       <AdminAnalytics data={data} />
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -168,7 +170,7 @@ function Page() {
             <TableBody>
               {allUsers.map((u) => (
                 <TableRow key={u.id}>
-                  <TableCell className="font-medium">{u.name || "—"}</TableCell>
+                  <TableCell className="font-medium">{u.name || "—"}{u.role === "applicant" && <AdminCompatibilityLink ownerId={u.id} />}</TableCell>
                   <TableCell>
                     <a href={`mailto:${u.email}`} className="text-primary hover:underline">{u.email}</a>
                   </TableCell>
@@ -223,7 +225,7 @@ function Page() {
                     const ps = data.profiles.filter((p) => p.owner_id === u.id);
                     return (
                       <TableRow key={u.id}>
-                        <TableCell className="font-medium">{u.name || "—"}</TableCell>
+                        <TableCell className="font-medium">{u.name || "—"}<AdminCompatibilityLink ownerId={u.id} /></TableCell>
                         <TableCell>
                           <a href={`mailto:${u.email}`} className="text-primary hover:underline">{u.email}</a>
                         </TableCell>

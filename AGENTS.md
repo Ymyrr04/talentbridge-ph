@@ -37,3 +37,4 @@
 - Manual identity review uses private per-attempt paths, service-only atomic submissions and an admin-authorized transactional review RPC; submitted photos are immutable, client reads expose only badge booleans, and pure validation schemas stay separate from browser queries to keep server imports safe.
 - Compatibility submission uses an authenticated server function, the unchanged approved scoring source, and a service-only snapshot-checked transaction; only admins read results or edit the recruiter archetype, preventing answer injection and duplicate completion.
 - Compatibility flow persists question-index positions, acknowledged section intros and a once-shuffled option order; applicant completion reads return only name/date/status, never the private scored payload.
+- Admin compatibility views render the stored payload without rescoring; calibration writes only recruiter_archetype through admin-only RLS and column grants, preserving original results.

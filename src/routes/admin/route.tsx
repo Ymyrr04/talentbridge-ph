@@ -10,6 +10,7 @@ export const Route = createFileRoute("/admin")({
       roleLabel="Admin"
       nav={[
         { to: "/admin/dashboard", label: "Dashboard" },
+        { to: "/admin/compatibility", label: "Compatibility profiles" },
         { to: "/applicant/dashboard", label: "Applicant area" },
         { to: "/client/dashboard", label: "Client area" },
       ]}
